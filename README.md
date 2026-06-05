@@ -15,4 +15,6 @@
 
 ## GitHub Pages
 
-推送到 GitHub 后，可以通过 GitHub Pages 作为静态网页访问。
+在线访问：
+
+https://ashore1001.github.io/fourier-series-visualizer/
