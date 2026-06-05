@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>傅里叶级数可视化器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="workspace">
+        <aside class="panel controls" aria-label="控制面板">
+          <div class="brand">
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <p class="eyebrow">Interactive Fourier Series</p>
+              <h1>傅里叶级数可视化器</h1>
+            </div>
+          </div>
+
+          <div class="equation" id="equationText"></div>
+
+          <div class="control-group">
+            <label for="waveType">目标波形</label>
+            <select id="waveType">
+              <option value="square">方波</option>
+              <option value="sawtooth">锯齿波</option>
+              <option value="triangle">三角波</option>
+              <option value="pulse">窄脉冲</option>
+            </select>
+          </div>
+
+          <div class="slider-row">
+            <div>
+              <label for="terms">叠加项数</label>
+              <output id="termsValue">9</output>
+            </div>
+            <input id="terms" type="range" min="1" max="59" step="2" value="9" />
+          </div>
+
+          <div class="slider-row">
+            <div>
+              <label for="amplitude">振幅</label>
+              <output id="amplitudeValue">1.00</output>
+            </div>
+            <input id="amplitude" type="range" min="0.2" max="1.5" step="0.05" value="1" />
+          </div>
+
+          <div class="slider-row">
+            <div>
+              <label for="speed">动画速度</label>
+              <output id="speedValue">1.0x</output>
+            </div>
+            <input id="speed" type="range" min="0" max="2.5" step="0.1" value="1" />
+          </div>
+
+          <div class="toggles" role="group" aria-label="显示选项">
+            <label><input id="showTarget" type="checkbox" checked />目标波形</label>
+            <label><input id="showCircles" type="checkbox" checked />旋转向量</label>
+            <label><input id="showResidual" type="checkbox" checked />误差</label>
+          </div>
+
+          <div class="button-row">
+            <button id="playPause" type="button">暂停</button>
+            <button id="reset" type="button">归零</button>
+          </div>
+
+          <div class="note">
+            每一项都是一个正弦波。项数越多，右侧的蓝色叠加曲线越接近灰色目标波形。
+          </div>
+        </aside>
+
+        <section class="visuals" aria-label="可视化区域">
+          <div class="canvas-wrap main-canvas">
+            <div class="canvas-label">
+              <span>叠加波形</span>
+              <strong id="errorText">平均误差 0.000</strong>
+            </div>
+            <canvas id="waveCanvas" width="980" height="430"></canvas>
+          </div>
+
+          <div class="bottom-grid">
+            <div class="canvas-wrap">
+              <div class="canvas-label">
+                <span>旋转向量</span>
+                <strong id="vectorText">n = 1</strong>
+              </div>
+              <canvas id="circleCanvas" width="520" height="330"></canvas>
+            </div>
+
+            <div class="canvas-wrap">
+              <div class="canvas-label">
+                <span>频谱</span>
+                <strong>系数大小</strong>
+              </div>
+              <canvas id="spectrumCanvas" width="520" height="330"></canvas>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
